@@ -16,11 +16,22 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/cairo-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cairo-extrabold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/zgf.css?v=2">
-<script src="assets/zgf.js?v=2" defer></script>
+<link rel="stylesheet" href="assets/zgf.css?v=3">
+<link rel="preconnect" href="https://sewaradmin.cloud" crossorigin>
+<link rel="preconnect" href="https://erb.sewaradmin.cloud" crossorigin>
+<script src="assets/zgf.js?v=3" defer></script>
+<script src="assets/zgf-ticker.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main"><span data-l="ar">تخطَّ إلى المحتوى</span><span data-l="en" lang="en" dir="ltr">Skip to content</span></a>
+<div class="ticker" id="ticker" role="region" aria-label="أسعار الذهب الآن" data-state="loading">
+  <div class="ticker__in">
+    <span class="ticker__live"><i aria-hidden="true"></i><span class="ticker__status"></span></span>
+    <div class="ticker__viewport"><div class="ticker__track"></div></div>
+    <span class="ticker__time"></span>
+    <button class="ticker__pause" type="button" aria-pressed="false" aria-label="إيقاف حركة الشريط"></button>
+  </div>
+</div>
 <header class="top"><div class="top__in">
   <a class="brand" href="support.html"><img src="assets/logo.webp" width="42" height="42" alt=""><span>ZAGoldFlow</span></a>
   <button class="menu" aria-expanded="false" aria-controls="nav"><span data-l="ar">القائمة</span><span data-l="en" lang="en" dir="ltr">Menu</span></button>
