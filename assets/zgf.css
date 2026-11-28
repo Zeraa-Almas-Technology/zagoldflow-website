@@ -254,6 +254,7 @@ html[dir="rtl"] .note { border-radius: var(--radius-s) 0 0 var(--radius-s); }
 .tk__label { color: var(--gold-bright); font-weight: 800; }
 .tk__pair { display: inline-flex; align-items: baseline; gap: .3rem; }
 .tk__side { color: #a99a7c; font-size: .76rem; font-weight: 600; }
+.tk.is-single .tk__side, .tk.is-single .tk__pair + .tk__pair { display: none; }
 .tk__v { color: #fff6dc; font-weight: 700; font-variant-numeric: tabular-nums; border-radius: 4px; padding: 2px 3px; }
 .tk__unit { color: #8f8166; font-size: .72rem; }
 .tk__chg { font-size: .74rem; font-weight: 800; font-variant-numeric: tabular-nums; }

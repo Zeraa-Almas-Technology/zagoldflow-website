@@ -122,15 +122,18 @@
   const scaled = (q, f) => q && { price: q.price * f, buy: q.buy * f, sell: q.sell * f, dir: q.dir, delta: q.delta == null ? null : q.delta * f };
 
   // Board → rows the ticker paints. `prev` is the last board on screen.
-  function merge(next, prev) {
+  // Arrows compare like with like: the socket quotes and the public board can
+  // differ by rounding and margin, and that gap is not a market move.
+  function merge(next, prev, source) {
     const p = prev || {};
-    const g24 = directed(next.g24, p.g24), g21 = directed(next.g21, p.g21), g18 = directed(next.g18, p.g18);
+    const q = prev && prev.src === source ? prev : {};
+    const g24 = directed(next.g24, q.g24), g21 = directed(next.g21, q.g21), g18 = directed(next.g18, q.g18);
     return {
-      g24, g21, g18,
+      src: source, g24, g21, g18,
       g22: scaled(g24, 22 / 24), g14: scaled(g24, 14 / 24), pound: scaled(g21, 8),
-      silver: next.silver ? directed(next.silver, p.silver) : p.silver || null,
-      ounce: scalar(next.ounce ?? p.ounce?.value ?? null, p.ounce),
-      usd: scalar(next.usd ?? p.usd?.value ?? null, p.usd),
+      silver: next.silver ? directed(next.silver, q.silver) : p.silver || null,
+      ounce: scalar(next.ounce ?? p.ounce?.value ?? null, q.ounce),
+      usd: scalar(next.usd ?? p.usd?.value ?? null, q.usd),
     };
   }
 
@@ -142,14 +145,14 @@
   } catch (_) { /* storage blocked or corrupt */ }
   function flatten(b) { // a cached board has no live movement
     const out = {};
-    for (const [k, v] of Object.entries(b)) out[k] = v && { ...v, dir: 'flat', delta: null };
+    for (const [k, v] of Object.entries(b)) out[k] = v && typeof v === 'object' ? { ...v, dir: 'flat', delta: null } : v;
     return out;
   }
   const save = () => { try { localStorage.setItem(CFG.cacheKey, JSON.stringify({ board, at: Date.now() })); } catch (_) { /* ignore */ } };
 
   function accept(next, source) {
     if (!next) return;
-    board = merge(next, board);
+    board = merge(next, board, source);
     confirmedAt = Date.now();
     if (source === 'socket') socketTickAt = confirmedAt;
     failed = false;
@@ -286,6 +289,9 @@
     for (const c of cells) {
       const q = board[c.id];
       if (c.kind === 'pair') {
+        // A quote with no spread is one price: show it once, without buy/sell labels.
+        const single = q && Math.round(q.buy) === Math.round(q.sell);
+        c.item.classList.toggle('is-single', !!single);
         set(c.sell, q ? nf(0).format(Math.round(q.sell)) : '—', fresh, q?.dir);
         set(c.buy, q ? nf(0).format(Math.round(q.buy)) : '—', fresh, q?.dir);
       } else {
