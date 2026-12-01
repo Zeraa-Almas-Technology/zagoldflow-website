@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZA GoldFlow — نظام محل الدهب الكامل على موبايلك</title>
+<meta name="description" content="البيع والشراء والمخزون والكسر والسبك والأمانات والخزنة والجرد وتقفيل اليومية وشئون العاملين — نظام واحد لمحل الدهب، وكل جرام متسجل باسم اللي حرّكه.">
+<meta name="theme-color" content="#0D0B08">
+<link rel="canonical" href="https://zagoldflow.com/features/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="ZA GoldFlow">
+<meta property="og:title" content="ZA GoldFlow — كل جرام في محلك معروف هو فين">
+<meta property="og:description" content="نظام كامل لمحل الدهب: بيع، شراء، مخزون، كسر، سبك، أمانات، خزنة، جرد، تقفيل يومية ورواتب — من الموبايل.">
+<meta property="og:url" content="https://zagoldflow.com/features/">
+<meta property="og:image" content="https://zagoldflow.com/features/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#DFA433; --champagne:#F9E38D; --bronze:#7A4A12;
+  --onyx:#0D0B08; --espresso:#2C2314; --ivory:#FBF7EC; --taupe:#B9AD94;
+  --ink:#241C10; --ink-soft:#5B4E3A; --line:#E6DCC4; --ok:#4E8A5B; --warn:#B4532A;
+  --gold-grad:linear-gradient(90deg,#7A4A12,#DFA433 30%,#F9E38D 50%,#DFA433 70%,#7A4A12);
+  --f-ar:"Cairo",system-ui,"Segoe UI",Tahoma,sans-serif;
+  --f-latin:"Cinzel",Georgia,serif;
+  --wrap:min(1180px,100% - 40px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--f-ar);color:var(--ink);background:var(--ivory);line-height:1.75;font-size:17px}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{width:var(--wrap);margin-inline:auto}
+.latin{font-family:var(--f-latin);letter-spacing:.04em}
+.skip{position:absolute;inset-inline-start:-999px;top:8px;background:var(--gold);color:var(--onyx);padding:8px 14px;border-radius:8px;z-index:99}
+.skip:focus{inset-inline-start:8px}
+
+/* ---------- header ---------- */
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.top.scrolled{background:rgba(13,11,8,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(223,164,51,.25)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--champagne)}
+.brand img{width:40px;height:40px}
+.brand span{font-family:var(--f-latin);font-weight:700;font-size:17px;letter-spacing:.08em;white-space:nowrap}
+.top nav{margin-inline-start:auto;display:flex;gap:4px}
+.top nav a{color:#E9DFC6;text-decoration:none;font-size:15px;padding:8px 12px;border-radius:8px}
+.top nav a:hover{color:var(--champagne);background:rgba(223,164,51,.1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--f-ar);font-weight:700;font-size:16px;text-decoration:none;border-radius:999px;padding:12px 22px;border:0;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold-grad);background-size:200% 100%;color:var(--onyx);box-shadow:0 6px 24px -8px rgba(223,164,51,.7)}
+.btn-gold:hover{background-position:100% 0}
+.btn-ghost{color:var(--champagne);border:1px solid rgba(249,227,141,.4)}
+.btn-ghost:hover{background:rgba(249,227,141,.08)}
+.top .btn{padding:9px 18px;font-size:15px}
+.wa-ico{width:18px;height:18px;flex:none}
+@media (max-width:860px){.top nav{display:none}.top .btn{margin-inline-start:auto}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:radial-gradient(120% 80% at 50% 30%,#3A2D18 0%,var(--espresso) 35%,var(--onyx) 80%);color:#F3EAD3;padding:120px 0 40px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(1px 1px at 20% 30%,rgba(249,227,141,.6),transparent),radial-gradient(1px 1px at 70% 20%,rgba(249,227,141,.5),transparent),radial-gradient(1.5px 1.5px at 85% 60%,rgba(249,227,141,.45),transparent),radial-gradient(1px 1px at 35% 75%,rgba(249,227,141,.4),transparent);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,6.2vw,78px);line-height:1.15;font-weight:900;margin:0 0 18px;letter-spacing:-.5px}
+.hero h1 .shine{background:var(--gold-grad);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:#D9CDB0;max-width:56ch;margin:0 0 28px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero-mark{justify-self:center;width:min(380px,80vw);filter:drop-shadow(0 30px 60px rgba(223,164,51,.25));animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(-1.5deg)}}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-mark{order:-1;width:170px}.hero{padding-top:96px}}
+
+/* the gold flow — the one orchestrated moment */
+.flow{margin-top:54px;position:relative}
+.flow-cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;color:#CBBE9E;font-size:15px;margin-bottom:6px}
+.flow-cap b{color:var(--champagne);font-weight:700;font-size:17px}
+.flow svg{width:100%;height:auto;overflow:visible}
+.flow .rail{fill:none;stroke:rgba(223,164,51,.18);stroke-width:3}
+.flow .rail-lit{fill:none;stroke:url(#goldStroke);stroke-width:3.5;stroke-linecap:round}
+.st circle.ring{fill:var(--onyx);stroke:rgba(223,164,51,.35);stroke-width:2}
+.st circle.core{fill:rgba(223,164,51,.12)}
+.st text{font-family:var(--f-ar);fill:#E8DCBE;font-size:19px;font-weight:700;text-anchor:middle}
+.st text.v{fill:var(--champagne);font-size:16px;font-weight:600;opacity:.0}
+.st path.ico{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bead{fill:var(--champagne);filter:url(#glow)}
+@media (prefers-reduced-motion:reduce){
+  .bead{display:none}
+  .st text.v{opacity:1!important;animation:none!important}
+  .hero h1 .shine,.hero-mark{animation:none}
+}
+
+.flow-m{display:none;list-style:none;margin:0;padding:0 4px;position:relative}
+.flow-m::before{content:"";position:absolute;right:23px;top:24px;bottom:24px;width:2px;background:rgba(223,164,51,.2)}
+.flow-m li{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:center;padding:8px 0;position:relative}
+.flow-m i{width:48px;height:48px;border-radius:50%;background:var(--onyx);border:2px solid rgba(223,164,51,.35);display:grid;place-items:center;font-style:normal;color:var(--gold);font-weight:800;transition:border-color .3s,box-shadow .3s}
+.flow-m b{display:block;color:#E8DCBE;font-size:17px}
+.flow-m span{color:var(--champagne);font-size:14px;opacity:.15;transition:opacity .4s}
+.flow-m li.on i{border-color:var(--gold)}
+.flow-m li.on span{opacity:1}
+.flow-m li.now i{border-color:var(--champagne);box-shadow:0 0 18px rgba(249,227,141,.55)}
+@media (max-width:700px){.flow svg{display:none}.flow-m{display:block}.flow-cap span{display:none}}
+@media (prefers-reduced-motion:reduce){.flow-m span{opacity:1}}
+
+/* ---------- principles strip ---------- */
+.principles{background:var(--onyx);color:#E9DFC6;border-top:1px solid rgba(223,164,51,.25);border-bottom:1px solid rgba(223,164,51,.25)}
+.principles ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.principles li{padding:28px 22px;border-inline-start:1px solid rgba(223,164,51,.18)}
+.principles li:first-child{border-inline-start:0}
+.principles strong{display:block;color:var(--champagne);font-size:19px;margin-bottom:4px}
+.principles span{font-size:15px;color:#BFB293;line-height:1.7}
+@media (max-width:900px){.principles ul{grid-template-columns:1fr 1fr}.principles li:nth-child(3){border-inline-start:0}.principles li{border-top:1px solid rgba(223,164,51,.12)}}
+@media (max-width:520px){.principles ul{grid-template-columns:1fr}.principles li{border-inline-start:0}}
+
+/* ---------- section scaffolding ---------- */
+section.block{padding:96px 0}
+.h2{font-size:clamp(30px,4vw,48px);font-weight:900;line-height:1.25;margin:0 0 12px;color:var(--ink)}
+.sub{font-size:18px;color:var(--ink-soft);max-width:62ch;margin:0 0 40px}
+.dark .h2{color:#F6EDD6}.dark .sub{color:#C9BC9C}
+.dark{background:linear-gradient(180deg,var(--espresso),var(--onyx));color:#EADFC4}
+
+/* ---------- module explorer ---------- */
+.explorer{display:grid;grid-template-columns:300px 1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(44,35,20,.45)}
+.tabs{background:#F6F0E1;border-inline-end:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:2px;max-height:760px;overflow:auto}
+.tabs h3{font-size:13px;color:#9A8A69;font-weight:700;margin:14px 12px 4px}
+.tabs h3:first-child{margin-top:2px}
+.tab{all:unset;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:600;font-size:16px;color:var(--ink);transition:background .15s}
+.tab:hover{background:rgba(223,164,51,.12)}
+.tab:focus-visible{outline:3px solid var(--gold)}
+.tab svg{width:22px;height:22px;flex:none;stroke:var(--bronze);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-selected="true"]{background:var(--onyx);color:var(--champagne)}
+.tab[aria-selected="true"] svg{stroke:var(--gold)}
+.panel{padding:40px 44px 44px;min-height:560px}
+.panel[hidden]{display:none}
+.panel.enter{animation:panelIn .35s ease both}
+@keyframes panelIn{from{opacity:0;transform:translateX(-14px)}}
+.panel h3{font-size:30px;font-weight:900;margin:0 0 6px;line-height:1.3}
+.panel .one{font-size:18px;color:var(--bronze);font-weight:700;margin:0 0 24px;max-width:60ch}
+.feats{list-style:none;margin:0;padding:0;columns:2;column-gap:40px}
+.feats li{break-inside:avoid;position:relative;padding-inline-start:26px;margin-bottom:14px;font-size:16px;line-height:1.75;color:#3D3222}
+.feats li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:10px;height:10px;transform:rotate(45deg);background:var(--gold-grad);border-radius:2px}
+.feats li b{color:var(--ink)}
+.panel .split{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.panel .split h4{font-size:18px;margin:0 0 10px;color:var(--ink);padding-bottom:6px;border-bottom:2px solid var(--gold)}
+.panel .split .feats{columns:1}
+.note{margin-top:22px;background:#FBF3DD;border-inline-start:4px solid var(--gold);padding:14px 18px;border-radius:10px;font-size:15.5px;color:#4A3C25}
+@media (max-width:980px){
+  .explorer{grid-template-columns:1fr}
+  .tabs{flex-direction:row;overflow-x:auto;max-height:none;border-inline-end:0;border-bottom:1px solid var(--line);scroll-snap-type:x mandatory;padding:10px}
+  .tabs h3{display:none}
+  .tab{white-space:nowrap;scroll-snap-align:start;background:#fff;border:1px solid var(--line)}
+  .panel{padding:28px 22px;min-height:0}
+  .feats{columns:1}
+  .panel .split{grid-template-columns:1fr}
+}
+
+/* ---------- casting demo ---------- */
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.cast-in{background:rgba(255,255,255,.04);border:1px solid rgba(223,164,51,.25);border-radius:20px;padding:28px}
+.cast-in h3,.cast-out h3{margin:0 0 16px;font-size:20px;color:var(--champagne)}
+.krow{display:grid;grid-template-columns:90px 1fr 70px;align-items:center;gap:12px;margin-bottom:14px}
+.krow label{font-weight:700;color:#EADFC4}
+.krow input{width:100%;font:inherit;font-size:20px;font-weight:700;background:var(--onyx);color:var(--champagne);border:1px solid rgba(223,164,51,.35);border-radius:12px;padding:10px 14px;text-align:center;direction:ltr}
+.krow input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(223,164,51,.25)}
+.krow span{color:#A89A7A;font-size:14px}
+.fine{font-size:14px;color:#A89A7A;margin:8px 0 0}
+.cast-out{position:relative}
+.ingot{position:relative;height:120px;margin:0 0 26px;display:flex;justify-content:center}
+.ingot div{width:min(320px,90%);height:100%;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);background:linear-gradient(180deg,#F9E38D,#DFA433 45%,#9A6418);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#3A2608;box-shadow:inset 0 2px 0 rgba(255,255,255,.6);transition:filter .4s}
+.ingot b{font-size:30px;font-weight:900;line-height:1.1}
+.ingot small{font-size:15px;font-weight:700}
+.ingot.pulse div{animation:pulse .6s ease}
+@keyframes pulse{40%{filter:brightness(1.25)}}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(223,164,51,.2);border:1px solid rgba(223,164,51,.2);border-radius:16px;overflow:hidden}
+.res div{background:var(--onyx);padding:16px 18px}
+.res dt{font-size:14px;color:#A89A7A}
+.res dd{margin:2px 0 0;font-size:24px;font-weight:800;color:var(--champagne)}
+.res dd small{font-size:14px;color:#CBBE9E;font-weight:600}
+.cast-steps{list-style:none;padding:0;margin:28px 0 0;counter-reset:s}
+.cast-steps li{counter-increment:s;position:relative;padding:0 46px 18px 0;color:#D6C9AA;font-size:16px}
+.cast-steps li::before{content:counter(s,arabic-indic);position:absolute;right:0;top:0;width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--champagne);font-weight:800;font-size:15px}
+.cast-steps li::after{content:"";position:absolute;right:15px;top:34px;bottom:2px;width:1px;background:rgba(223,164,51,.3)}
+.cast-steps li:last-child::after{display:none}
+.cast-steps b{color:#F4EAD0}
+@media (max-width:900px){.cast{grid-template-columns:1fr}}
+
+/* ---------- phones ---------- */
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;align-items:start}
+.phone{background:#1A140B;border-radius:38px;padding:12px;box-shadow:0 40px 70px -40px rgba(13,11,8,.8),inset 0 0 0 1.5px rgba(223,164,51,.35);max-width:320px;margin-inline:auto;width:100%}
+.screen{background:#FFFDF8;border-radius:28px;overflow:hidden;min-height:610px;font-size:14px;color:var(--ink)}
+.s-bar{background:var(--onyx);color:var(--champagne);padding:18px 18px 14px;font-weight:800;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.s-bar small{color:#BFB293;font-weight:600;font-size:12px}
+.s-body{padding:14px}
+.s-row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.s-row:last-child{border-bottom:0}
+.s-row em{font-style:normal;color:var(--ink-soft)}
+.s-row b{font-weight:800}
+.s-chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#F3EAD3;color:var(--bronze)}
+.s-chip.ok{background:#E3F0E5;color:var(--ok)}
+.s-chip.bad{background:#F8E3DA;color:var(--warn)}
+.s-total{margin-top:12px;background:var(--onyx);color:var(--champagne);border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px}
+.s-btn{margin-top:12px;text-align:center;background:var(--gold-grad);color:var(--onyx);font-weight:800;border-radius:12px;padding:11px}
+.s-card{background:#F7F1E2;border-radius:14px;padding:12px;margin-bottom:10px}
+.s-card h5{margin:0 0 4px;font-size:14px}
+.envelope{background:linear-gradient(160deg,#F4E2B2,#E4C67C);border-radius:12px;padding:14px;position:relative;margin-bottom:12px;color:#3A2608}
+.envelope::before{content:"";position:absolute;inset:0 0 auto;height:44px;clip-path:polygon(0 0,100% 0,50% 100%);background:rgba(122,74,18,.18);border-radius:12px 12px 0 0}
+.envelope .qr{position:absolute;left:12px;bottom:12px;width:44px;height:44px;background:repeating-conic-gradient(#3A2608 0 25%,transparent 0 50%) 0 0/11px 11px;border:3px solid #fff;border-radius:4px}
+.phone-cap{text-align:center;margin-top:18px}
+.phone-cap b{display:block;font-size:19px}
+.phone-cap span{color:var(--ink-soft);font-size:15px}
+@media (max-width:980px){.phones{grid-template-columns:1fr}.phone{max-width:300px}}
+
+/* ---------- day timeline ---------- */
+.day{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.day li{padding:26px 24px 30px;border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line)}
+.day li:nth-child(3n+1){border-inline-start:0}
+.day time{font-family:var(--f-latin);font-weight:700;color:var(--bronze);font-size:15px;display:block;margin-bottom:4px}
+.day h4{margin:0 0 6px;font-size:20px}
+.day p{margin:0;color:var(--ink-soft);font-size:15.5px}
+@media (max-width:860px){.day{grid-template-columns:1fr}.day li{border-inline-start:0}}
+
+/* ---------- trust ---------- */
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.ledger{background:var(--onyx);border:1px solid rgba(223,164,51,.3);border-radius:18px;padding:22px;font-size:15px}
+.lrow{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid rgba(223,164,51,.15);color:#E3D7B8}
+.lrow:last-child{border-bottom:0}
+.lrow small{display:block;color:#9F916F;font-size:13px}
+.lrow .amt{font-weight:800;color:var(--champagne);direction:ltr;text-align:left}
+.lrow.rev{background:rgba(180,83,42,.08);margin:0 -22px;padding-inline:22px}
+.lrow.rev .amt{color:#E9926B}
+.lrow.orig{opacity:.75}
+.lrow.orig .amt{text-decoration:line-through;text-decoration-color:#E9926B}
+.badge{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(233,146,107,.15);color:#E9926B;margin-inline-start:6px}
+.trust ul{list-style:none;padding:0;margin:0}
+.trust li{padding:14px 0;border-bottom:1px solid rgba(223,164,51,.15)}
+.trust li b{display:block;color:var(--champagne);font-size:18px}
+.trust li span{color:#C2B595;font-size:15.5px}
+@media (max-width:900px){.trust{grid-template-columns:1fr}}
+
+/* ---------- for everyone / CTA ---------- */
+.final{text-align:center;background:radial-gradient(90% 120% at 50% 0%,#3A2D18,var(--onyx) 70%);color:#EADFC4;padding:110px 0}
+.final img{width:120px;margin:0 auto 18px}
+.final h2{font-size:clamp(32px,5vw,58px);font-weight:900;margin:0 0 12px;color:#F6EDD6;line-height:1.25}
+.final p{color:#C9BC9C;font-size:18px;max-width:56ch;margin:0 auto 30px}
+.final .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.contact-line{margin-top:26px;font-size:15px;color:#A89A7A}
+.contact-line a{color:var(--champagne)}
+footer{background:var(--onyx);color:#8F8264;font-size:14px;padding:26px 0;border-top:1px solid rgba(223,164,51,.15)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 22px;justify-content:space-between;align-items:center}
+footer nav{display:flex;gap:18px}
+footer a{color:#C9BC9C;text-decoration:none}
+footer a:hover{color:var(--champagne)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.panel.enter{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#features">تخطّى للفيتشرز</a>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="ZA GoldFlow">
+      <img src="assets/mark.webp" alt="" width="40" height="40"><span>ZA GOLD FLOW</span>
+    </a>
+    <nav aria-label="أقسام الصفحة">
+      <a href="#features">كل الفيتشرز</a>
+      <a href="#casting">السبك</a>
+      <a href="#screens">جوّه التطبيق</a>
+      <a href="#day">يوم في المحل</a>
+      <a href="#trust">الأمان</a>
+    </nav>
+    <a class="btn btn-gold" href="https://wa.me/201119513612?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20ZA%20GoldFlow" target="_blank" rel="noopener">اطلب عرض</a>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>كل جرام في محلك<br><span class="shine">معروف هو فين.</span></h1>
+        <p class="lead">ZA GoldFlow نظام كامل لمحل الدهب على موبايلك: البيع والشراء والمخزون والكسر والسبك والأمانات والخزنة والجرد وتقفيل اليومية والرواتب — وكل حركة متسجلة باسم اللي عملها، ومفيش حاجة بتتمسح.</p>
+        <div class="ctas">
+          <a class="btn btn-gold" href="https://wa.me/201119513612?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%D9%84%D9%80%20ZA%20GoldFlow" target="_blank" rel="noopener">
+            <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>
+            اطلب عرض تجريبي على واتساب</a>
+          <a class="btn btn-ghost" href="#features">شوف كل الفيتشرز</a>
+        </div>
+      </div>
+      <img class="hero-mark" src="assets/mark.webp" alt="شعار ZA GoldFlow" width="380" height="380">
+    </div>
+
+    <!-- The gold flow: one gram's journey -->
+    <div class="flow" aria-label="رحلة جرام كسر من الشراء لحد ما يبقى سبيكة تسدد بيها المورد">
+      <div class="flow-cap"><b>رحلة جرام كسر جوّه ZA GoldFlow</b><span>كل محطة بتسجّل قيدها لوحدها — من غير ما تكتب حاجة في دفتر</span></div>
+      <svg viewBox="0 0 1100 230" role="img">
+        <defs>
+          <linearGradient id="goldStroke" x1="1" x2="0"><stop offset="0" stop-color="#7A4A12"/><stop offset=".4" stop-color="#DFA433"/><stop offset=".55" stop-color="#F9E38D"/><stop offset="1" stop-color="#DFA433"/></linearGradient>
+          <filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <path id="rail" class="rail" d="M1040 90 C 960 30, 900 30, 830 90 S 700 150, 620 90 S 490 30, 410 90 S 280 150, 200 90 S 90 40, 60 90"/>
+        <path id="railLit" class="rail-lit" d="M1040 90 C 960 30, 900 30, 830 90 S 700 150, 620 90 S 490 30, 410 90 S 280 150, 200 90 S 90 40, 60 90"/>
+        <circle class="bead" r="9" cx="1040" cy="90"/>
+        <!-- stations (right → left) -->
+        <g class="st" data-i="0" transform="translate(1040 90)"><circle class="ring" r="30"/><circle class="core" r="22"/>
+          <path class="ico" d="M-12 6h24M0 -12v18M-13 -6l-5 10h10zM13 -6l-5 10h10zM-13 -6h26"/>
+          <text y="62">شراء كسر</text><text class="v" y="86">١٢٫٤٠ جم · ع٢١</text></g>
+        <g class="st" data-i="1" transform="translate(830 90)"><circle class="ring" r="30"/><circle class="core" r="22"/>
+          <path class="ico" d="M-12 -4h24v14h-24zM-8 -4v-6h16v6"/>
+          <text y="62">مخزن الكسر</text><text class="v" y="86">جاهز للسبك</text></g>
+        <g class="st" data-i="2" transform="translate(620 90)"><circle class="ring" r="30"/><circle class="core" r="22"/>
+          <path class="ico" d="M0 12c-7 0-10-5-8-11 1-3 4-5 4-10 4 3 5 6 4 9 2-1 3-3 3-5 3 4 4 7 3 10-1 4-3 7-6 7z"/>
+          <text y="62">عند الورشة</text><text class="v" y="86">إذن خروج مطبوع</text></g>
+        <g class="st" data-i="3" transform="translate(410 90)"><circle class="ring" r="30"/><circle class="core" r="22"/>
+          <path class="ico" d="M-12 8l4-14h16l4 14z"/>
+          <text y="62">سبيكة</text><text class="v" y="86">وزن الميزان · عيار الجهاز</text></g>
+        <g class="st" data-i="4" transform="translate(200 90)"><circle class="ring" r="30"/><circle class="core" r="22"/>
+          <path class="ico" d="M-11 -2l11-8 11 8M-8 -2v11M8 -2v11M0 -2v11M-12 10h24"/>
+          <text y="62">مخزن السبائك</text><text class="v" y="86">الفاقد اتقاس</text></g>
+        <g class="st" data-i="5" transform="translate(60 90)"><circle class="ring" r="30"/><circle class="core" r="22"/>
+          <path class="ico" d="M-10 0l7 7 13 -14"/>
+          <text y="62">تسديد المورد</text><text class="v" y="86">بمكافئ عيار ٢١</text></g>
+      </svg>
+      <ol class="flow-m" aria-hidden="true">
+        <li><i>١</i><div><b>شراء كسر</b><span>١٢٫٤٠ جم · ع٢١</span></div></li>
+        <li><i>٢</i><div><b>مخزن الكسر</b><span>جاهز للسبك</span></div></li>
+        <li><i>٣</i><div><b>عند الورشة</b><span>إذن خروج مطبوع</span></div></li>
+        <li><i>٤</i><div><b>سبيكة</b><span>وزن الميزان · عيار الجهاز</span></div></li>
+        <li><i>٥</i><div><b>مخزن السبائك</b><span>الفاقد اتقاس</span></div></li>
+        <li><i>٦</i><div><b>تسديد المورد</b><span>بمكافئ عيار ٢١</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRINCIPLES ================= -->
+<section class="principles" aria-label="اللي بيفرّق ZA GoldFlow">
+  <div class="wrap">
+    <ul>
+      <li><strong>مفيش حذف</strong><span>الغلطة بتتصلح بقيد عكسي بسبب مكتوب، والأصل بيفضل في السجل.</span></li>
+      <li><strong>الكسر لوحده</strong><span>مخزن كسر مستقل بالعيار، ما بيختلطش بالمشغولات ولا بالسبايك.</span></li>
+      <li><strong>الفاقد بيتقاس</strong><span>في السبك والورشة: وزن الميزان وعيار الجهاز — مش رقم بيتفرض.</span></li>
+      <li><strong>تقفيل كل يوم</strong><span>الفلوس والدهب وعدد القطع قصاد المتوقع، والفرق يوصل للمالك.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= EXPLORER ================= -->
+<section class="block" id="features">
+  <div class="wrap">
+    <h2 class="h2 reveal">كل اللي في التطبيق، قسم قسم</h2>
+    <p class="sub reveal">اختار أي قسم من القايمة وشوف بيعمل إيه بالظبط. ده الموجود فعلاً في التطبيق النهاردة — مش وعود.</p>
+
+    <div class="explorer reveal">
+      <div class="tabs" role="tablist" aria-label="أقسام التطبيق" aria-orientation="vertical">
+        <h3>البيع والشراء</h3>
+        <button class="tab" role="tab" id="t-pos" aria-controls="p-pos" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 11h18M7 15h4"/></svg>نقطة البيع</button>
+        <button class="tab" role="tab" id="t-buy" aria-controls="p-buy" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M4 6h2l2 10h10l2-7H7M10 20h.01M17 20h.01"/></svg>المشتريات</button>
+        <button class="tab" role="tab" id="t-amanat" aria-controls="p-amanat" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M3 7l9 6 9-6M3 7h18v12H3z"/></svg>الأمانات والحجز</button>
+        <h3>الدهب</h3>
+        <button class="tab" role="tab" id="t-stock" aria-controls="p-stock" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/></svg>المخزون</button>
+        <button class="tab" role="tab" id="t-scrap" aria-controls="p-scrap" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M5 18l3-7 4 3 3-8 4 12zM3 21h18"/></svg>الكسر</button>
+        <button class="tab" role="tab" id="t-cast" aria-controls="p-cast" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M5 18l3-9h8l3 9zM9 5c0-1 1-2 3-2s3 1 3 2"/></svg>السبك والسبائك</button>
+        <h3>الفلوس والحسابات</h3>
+        <button class="tab" role="tab" id="t-vault" aria-controls="p-vault" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM14 12a2 2 0 1 0 0 .01M4 9h3M4 15h3"/></svg>الخزنة</button>
+        <button class="tab" role="tab" id="t-parties" aria-controls="p-parties" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 8h4M19 6v4"/></svg>العملاء والموردين</button>
+        <button class="tab" role="tab" id="t-settle" aria-controls="p-settle" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg>التحصيلات والتسديدات</button>
+        <button class="tab" role="tab" id="t-journal" aria-controls="p-journal" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM9 10h6M9 14h6M9 18h3"/></svg>دفتر اليومية</button>
+        <h3>الرقابة</h3>
+        <button class="tab" role="tab" id="t-count" aria-controls="p-count" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M8 12h8"/></svg>الجرد</button>
+        <button class="tab" role="tab" id="t-close" aria-controls="p-close" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg>تقفيل اليومية</button>
+        <button class="tab" role="tab" id="t-reports" aria-controls="p-reports" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>التقارير والأرباح</button>
+        <button class="tab" role="tab" id="t-team" aria-controls="p-team" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z M9 12l2 2 4-4"/></svg>الصلاحيات وسجل الأنشطة</button>
+        <h3>الإدارة</h3>
+        <button class="tab" role="tab" id="t-hr" aria-controls="p-hr" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M8 11V7a4 4 0 0 1 8 0v4M6 11h12v9H6z"/></svg>شئون العاملين</button>
+        <button class="tab" role="tab" id="t-print" aria-controls="p-print" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>الطباعة</button>
+        <button class="tab" role="tab" id="t-start" aria-controls="p-start" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M5 20V5l7 4 7-4v15M12 9v11"/></svg>البداية والإعدادات</button>
+        <button class="tab" role="tab" id="t-prices" aria-controls="p-prices" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>الأسعار والإشعارات</button>
+      </div>
+
+      <!-- POS -->
+      <div class="panel" role="tabpanel" id="p-pos" aria-labelledby="t-pos" tabindex="0">
+        <h3>نقطة البيع</h3>
+        <p class="one">بيعة كاملة بالباركود وبسعر الجرام اللحظي — والفاتورة بتفصّل الدهب والمصنعية والفصوص لوحدهم.</p>
+        <ul class="feats">
+          <li><b>امسح باركود القطعة</b> بالسكانر أو الكاميرا، أو دوّر بالاسم — السعر بيتحسب لوحده بسعر الجرام الحالي لكل عيار.</li>
+          <li>الفاتورة مفصّلة: <b>قيمة الدهب، المصنعية، الفصوص، الخصم</b>، ووزن الدهب الإجمالي.</li>
+          <li><b>الخصم على المصنعية بس</b> — نسبة أو مبلغ ثابت، وبسبب مكتوب. الدهب والفصوص مش بيتخصموا.</li>
+          <li>لو البياع نزل <b>بالمصنعية تحت التكلفة</b>، التطبيق بيوقفه ويطلب السبب قبل ما يكمّل.</li>
+          <li>بيع <b>بالقطعة</b>، أو <b>بالجرام</b> من صنف موزون، أو قطع من <b>كوليه/طقم</b>.</li>
+          <li><b>بيع من رصيد الكسر</b> مباشرة.</li>
+          <li><b>تعليق الفاتورة</b> لو الزبون لسه بيفكر، والرجوع لها بعدين من «فواتير معلّقة».</li>
+          <li><b>أكتر من طريقة دفع</b> في نفس الفاتورة: كاش، إنستاباي، فودافون كاش، فوري، بنك — وآجل على العميل.</li>
+          <li>تعديل الإجمالي النهائي المطبوع، مع سبب التعديل.</li>
+          <li><b>مكسب كل بيعة</b> بيظهر للي عنده صلاحية بس.</li>
+          <li>مشاركة الفاتورة <b>صورة أو PDF على واتساب</b>، أو طباعتها.</li>
+          <li><b>حجز شبكة</b> لعميل بعربون من نقطة البيع.</li>
+          <li>سجل كل الفواتير: مبيعات النهاردة، بحث برقم الفاتورة أو اسم العميل أو تليفونه، فلتر مكتملة وملغاة.</li>
+        </ul>
+        <p class="note">الفاتورة ما بتتمسحش. لو فيه غلط، بتتعمل <b>عكس قيد</b> بسبب مكتوب: القطع ترجع المخزون، والخزنة والدفاتر تتظبط، والفاتورة الأصلية تفضل متعلّمة «معكوسة».</p>
+      </div>
+
+      <!-- BUY -->
+      <div class="panel" role="tabpanel" id="p-buy" aria-labelledby="t-buy" tabindex="0" hidden>
+        <h3>المشتريات</h3>
+        <p class="one">شراء من المورد ومن الزبون في مكان واحد، وحساب الدهب منفصل عن حساب الفلوس.</p>
+        <div class="split">
+          <div><h4>من المورد</h4><ul class="feats">
+            <li>فاتورة شراء بأصناف: <b>مشغولات، سبائك، قطع بالجرام</b> — بالوزن والعيار والأجرة والدمغة.</li>
+            <li><b>حساب الدهب (بمكافئ عيار ٢١)</b> منفصل عن <b>حساب الأجرة/الفلوس</b> — تدفع دهب أو فلوس أو تسيب الباقي آجل.</li>
+            <li>العملية بتتسجل و<b>تستنى «تأكيد الاستلام»</b> — المخزون ما بيتحركش غير لما البضاعة توصل فعلاً.</li>
+            <li>القطع بتنزل المخزون واحدة واحدة وقت الاستلام.</li>
+            <li>كارت «أثر العملية»: إيه اللي اتغير في المخزون والخزنة ورصيد المورد.</li>
+            <li>إلغاء قبل الاستلام بيرجّع كل حاجة، وبعده <b>عكس قيد</b>.</li>
+          </ul></div>
+          <div><h4>من الزبون</h4><ul class="feats">
+            <li><b>شراء كسر</b> بالعيار (٢٤ / ٢١ / ١٨) — يدخل مخزن الكسر على طول.</li>
+            <li><b>شراء سبائك وجنيهات دهب</b>: الجنيه بفئته، والسبيكة بوزنها الفعلي.</li>
+            <li>سعر الشراء من السعر اللحظي، ولو اتغير لازم يتكتب السبب.</li>
+            <li><b>ادفع على طول</b> من أي قناة، أو <b>على حساب العميل</b>.</li>
+            <li>إيصال شراء مطبوع للزبون.</li>
+          </ul></div>
+        </div>
+        <p class="note">ملخص الشهر فوق الشاشة: عدد العمليات، الجرامات اللي دخلت، والمستحق للموردين — وفلتر مستلم / معلق / بدون حساب.</p>
+      </div>
+
+      <!-- AMANAT -->
+      <div class="panel" role="tabpanel" id="p-amanat" aria-labelledby="t-amanat" tabindex="0" hidden>
+        <h3>الأمانات والحجز</h3>
+        <p class="one">درج الأمانات بقى على الموبايل: كل ظرف بتيكت QR، ووزنه داخل وخارج، ومكانه دلوقتي فين.</p>
+        <div class="split">
+          <div><h4>أمانة تصليح</h4><ul class="feats">
+            <li>استلام القطعة: العميل، الوصف، العيار، <b>الوزن داخل</b>، والخدمة (توسيع، تضييق، لحام، تلميع، طلاء، تغيير فص).</li>
+            <li>سعر الخدمة، العربون، <b>مكان الدرج</b>، وميعاد التسليم.</li>
+            <li><b>اطبع الظرف والإيصال</b>، وابعت الإيصال للعميل واتساب.</li>
+            <li><b>إذن خروج للورشة</b> بالظروف والوزن الكلي اللي خارج وميعاد الرجوع.</li>
+            <li>استلام من الورشة بسكان التيكت و<b>الوزن بعد الورشة</b>: الزيادة على العميل بسعر يوم التسليم، والنقص يتحمّله المحل.</li>
+            <li>تكلفة الورشة و<b>مكسب الخدمة</b> بيتحسبوا لوحدهم.</li>
+            <li>رسالة للعميل على واتساب إن قطعته جاهزة.</li>
+            <li>التسليم بعد التأكد إنه صاحب الأمانة: <b>سكان QR الإيصال</b> أو آخر ٤ أرقام من موبايله.</li>
+          </ul></div>
+          <div><h4>حجز للعملاء</h4><ul class="feats">
+            <li>حجز شبكة أو قطع لعميل <b>بعربون</b>.</li>
+            <li><b>السعر بيتثبت يوم البيع</b>، والباقي بيتدفع وقت الاستلام.</li>
+            <li>تأكيد البيع والحجز وطباعة الإيصال.</li>
+          </ul>
+          <h4 style="margin-top:20px">متابعة الدرج</h4><ul class="feats">
+            <li>فلاتر: جاهزة، في الدرج، في الورشة، <b>متأخرة</b>، اتسلمت، ملغية.</li>
+            <li>بحث بالاسم أو التليفون أو رقم الظرف.</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <!-- STOCK -->
+      <div class="panel" role="tabpanel" id="p-stock" aria-labelledby="t-stock" tabindex="0" hidden>
+        <h3>المخزون</h3>
+        <p class="one">مشغولات وسبايك وجنيهات وكسر — كل نوع في مكانه، وكله متقيّم بسعر النهاردة.</p>
+        <ul class="feats">
+          <li>كل قطعة بباركود: <b>العيار، الوزن، وزن الفصوص، المصنعية، المورد</b>.</li>
+          <li><b>تصنيفات شجرية</b> (خواتم، سلاسل، غوايش، حلقان، دلايات…) وتقدر تضيف تصنيف خاص بمحلك.</li>
+          <li><b>مصنعية افتراضية لكل فئة</b> بتتحط لوحدها لما تضيف صنف.</li>
+          <li>أصناف بتتباع <b>بالجرام</b> برصيد وزن واحد — البيع بيخصم جرامات لحد ما الوزن يخلص.</li>
+          <li><b>سبايك وجنيهات</b>: سبايك مسبوكة، سبايك مقطوعة، وجنيهات.</li>
+          <li><b>التقسيم حسب العيار</b> وقيمة المعدن بسعر الجرام النهاردة.</li>
+          <li><b>طباعة ملصق QR</b> لكل قطعة.</li>
+          <li>تحويل قطعة لتالف، وفلترة بالعيار والمورد والتصنيف.</li>
+        </ul>
+      </div>
+
+      <!-- SCRAP -->
+      <div class="panel" role="tabpanel" id="p-scrap" aria-labelledby="t-scrap" tabindex="0" hidden>
+        <h3>الكسر</h3>
+        <p class="one">مخزن كسر مستقل بكل عيار — عمره ما يختلط بالمشغولات ولا يدخل في رصيد الخزنة غلط.</p>
+        <ul class="feats">
+          <li>رصيد كسر <b>بكل عيار لوحده</b>: ٢٤ و٢١ و١٨.</li>
+          <li><b>شراء كسر</b> من الزبون: كاش أو على الحساب أو خصم من فاتورة.</li>
+          <li>رصيد «<b>جاهز للسبك</b>» محسوب بمكافئ عيار ٢١ (التحييف).</li>
+          <li>إضافة رصيد افتتاحي، أو <b>تحويل كسر من محل تاني</b>.</li>
+          <li><b>تسوية جرد</b> للكسر بسبب إجباري، من غير ما تتحرك الخزنة.</li>
+          <li>سجل كل عمليات شراء الكسر.</li>
+        </ul>
+        <p class="note">تعديل رصيد الكسر يدوي متاح <b>للمشرف العام بس</b>، وبسبب مكتوب ١٠ حروف على الأقل.</p>
+      </div>
+
+      <!-- CASTING -->
+      <div class="panel" role="tabpanel" id="p-cast" aria-labelledby="t-cast" tabindex="0" hidden>
+        <h3>السبك والسبائك</h3>
+        <p class="one">الوزن مبيقلّش في السبك — اللي بيتغير هو العيار. والتطبيق بيقيس الفاقد الحقيقي في الذهب الخالص.</p>
+        <ul class="feats">
+          <li><b>ابعت الكسر للورشة</b> (من قايمة الموردين) — الكسر بيتشال من رصيده ويبقى «ذهب عند الورشة».</li>
+          <li>قبل الإرسال: <b>الذهب الخالص، مكافئ عيار ٢١، والعيار المتوقع</b> للسبيكة.</li>
+          <li>استلام السبيكة: اكتب <b>الوزن من الميزان والعيار من الجهاز</b> — مش المتوقع.</li>
+          <li><b>المطابقة</b>: الفرق في الذهب الخالص هو الفاقد الحقيقي، بيتقاس مش بيتفرض.</li>
+          <li><b>أجرة السبك</b> بتتخصم من الخزنة وتتسجل على الورشة.</li>
+          <li>تقدر <b>تعكس العملية</b> طول ما السبيكة لسه عند الورشة — الكسر يرجع والأجرة ترجع.</li>
+          <li>السبيكة تدخل <b>مخزن السبائك المسبوكة</b> بعيارها الفعلي.</li>
+          <li><b>تسدد بالسبيكة لمورد</b>، أو بجزء منها (سبيكة مقطوعة) بمكافئ عيار ٢١ وبقيمتها بسعر النهاردة.</li>
+          <li>سجل السبك بالشهر والسنة، وإجمالي أجرة السبك.</li>
+        </ul>
+        <p class="note">جرّب الحسبة بنفسك تحت في <a href="#casting">حاسبة السبك</a>.</p>
+      </div>
+
+      <!-- VAULT -->
+      <div class="panel" role="tabpanel" id="p-vault" aria-labelledby="t-vault" tabindex="0" hidden>
+        <h3>الخزنة</h3>
+        <p class="one">السيولة مقسومة على كل قناة، فتعرف الفلوس فين بالظبط — في الدرج ولا في المحفظة ولا البنك.</p>
+        <ul class="feats">
+          <li><b>السيولة حسب القناة</b>: كاش، إنستاباي، فودافون كاش، فوري، بنك.</li>
+          <li><b>إيداع وصرف</b> بملاحظة، على القناة اللي تختارها.</li>
+          <li><b>تحويل بين القنوات</b> — الفلوس بتتنقل، مش بتزيد ولا تقل.</li>
+          <li>إجمالي السيولة و<b>صافي النهاردة</b>.</li>
+          <li>آخر حركات الخزنة، وكل حركة مربوطة بقيدها في الدفتر.</li>
+          <li>كل بيع وشراء وتسديد ومرتب بيحرّك الخزنة لوحده — مفيش إدخال مرتين.</li>
+        </ul>
+      </div>
+
+      <!-- PARTIES -->
+      <div class="panel" role="tabpanel" id="p-parties" aria-labelledby="t-parties" tabindex="0" hidden>
+        <h3>العملاء والموردين</h3>
+        <p class="one">ملف لكل طرف فيه اللي ليك واللي عليك — فلوس ودهب — وكشف حساب جاهز تبعته واتساب.</p>
+        <div class="split">
+          <div><h4>العملاء</h4><ul class="feats">
+            <li>ملف العميل: <b>فلوس ليك عنده، ودهب ليك عنده</b>.</li>
+            <li>فواتيره وتحصيلاته في مكان واحد.</li>
+            <li>تليفون وواتساب وعنوان.</li>
+            <li>ترتيب بالأعلى مستحق، وفلتر: عليه فلوس / عليه دهب.</li>
+          </ul></div>
+          <div><h4>الموردين</h4><ul class="feats">
+            <li>رصيد <b>نقد ودهب بكل عيار</b> — ليك أو عليك.</li>
+            <li><b>كشف الذهب وكشف الفلوس</b> بالرصيد الجاري.</li>
+            <li><b>تحويل رصيد بين موردين</b> (مورد دفع عنّا لمورد تاني) من غير الخزنة.</li>
+            <li>رصيد أول المدة للمورد وقت التشغيل.</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <!-- SETTLE -->
+      <div class="panel" role="tabpanel" id="p-settle" aria-labelledby="t-settle" tabindex="0" hidden>
+        <h3>التحصيلات والتسديدات</h3>
+        <p class="one">تحصّل من عميل أو تسدد لمورد — فلوس أو دهب أو كسر أو سبيكة — من شاشة واحدة.</p>
+        <ul class="feats">
+          <li><b>«اللي عليك واللي ليك»</b>: كل الأطراف مرتبة بالأكبر.</li>
+          <li>التحصيل والتسديد <b>بالفلوس أو الدهب أو الكسر أو السبيكة</b>.</li>
+          <li>التحصيل بيتخصم من <b>الأقدم للأحدث</b>.</li>
+          <li><b>معاينة قبل الحفظ</b>: الخزنة والمخزون ورصيد الطرف هيبقوا كام.</li>
+          <li><b>كشف حساب كامل</b> بكل الحركات والرصيد الجاري — مشاركة PDF أو واتساب.</li>
+          <li>ملخص الشهر: فلوس ودهب اتحصلوا واتسددوا.</li>
+          <li>لو النت فصل وقت الحفظ، إعادة المحاولة <b>ما بتسجلش العملية مرتين</b>.</li>
+          <li>عكس قيد بسبب إجباري، ونفس اليوم أو يوم تاني حسب الصلاحية.</li>
+        </ul>
+      </div>
+
+      <!-- JOURNAL -->
+      <div class="panel" role="tabpanel" id="p-journal" aria-labelledby="t-journal" tabindex="0" hidden>
+        <h3>دفتر اليومية</h3>
+        <p class="one">كل حركة في المحل بتتقيد لوحدها. إنت بتبيع وتشتري — والدفتر بيكتب نفسه.</p>
+        <ul class="feats">
+          <li>قيود تلقائية لكل: <b>بيع، شراء، سبك، مصروف، إيداع، تحصيل، تسديد، مرتب، سلفة، تسوية مخزون</b>.</li>
+          <li>ملخص اليوم: مبيعات، ذهب مباع، إيداعات، صافي الكاش، رصيد المخزون.</li>
+          <li>دوس على أي حركة تشوف قيدها وأثرها.</li>
+          <li>إضافة حركة يدوية للي عنده صلاحية.</li>
+          <li><b>عكس القيد</b>: فحص قبل العكس، سبب إجباري، والقيد الأصلي يفضل متعلّم «معكوس».</li>
+          <li>صلاحية عكس منفصلة لكل نوع: فاتورة بيع، شراء، سبك…</li>
+        </ul>
+      </div>
+
+      <!-- COUNT -->
+      <div class="panel" role="tabpanel" id="p-count" aria-labelledby="t-count" tabindex="0" hidden>
+        <h3>الجرد</h3>
+        <p class="one">جرد كامل للمحل من الموبايل: الفلوس والكسر والسبايك والمشغولات — والفرق بيبان قطعة قطعة.</p>
+        <ul class="feats">
+          <li><b>الفلوس في كل قناة</b>: الكاش مبلغ واحد، والباقي من التطبيق أو كشف الحساب.</li>
+          <li><b>وزن الكسر</b> بكل عيار لوحده.</li>
+          <li><b>السبايك والجنيهات</b> بالقطعة، أو بالوزن للمقطوعة.</li>
+          <li><b>المشغولات بالباركود</b>: كاميرا أو سكانر أو إدخال يدوي — صنف صنف.</li>
+          <li>الناقص بيتصنف: <b>اتباعت، راجعة للمورد، على موظف، اتشطب خسارة</b>.</li>
+          <li><b>تسوية كل فرق</b> بتتسجل باسم اللي سوّاها، والأرصدة تتعدل على العدّ الفعلي.</li>
+          <li>لو الأرقام اتغيرت أثناء الجرد، التطبيق بيعلّم عليها ويطلب مراجعة.</li>
+          <li>سجل الجرد: مطابق أو فيه فروق، بالتفاصيل وقيد التسوية.</li>
+        </ul>
+      </div>
+
+      <!-- CLOSE -->
+      <div class="panel" role="tabpanel" id="p-close" aria-labelledby="t-close" tabindex="0" hidden>
+        <h3>تقفيل اليومية</h3>
+        <p class="one">آخر كل يوم: المتوقع قصاد الموجود فعلاً. ولو فيه فرق، المالك بيعرف على طول.</p>
+        <ul class="feats">
+          <li><b>الفلوس</b>: اكتب اللي في كل قناة — سيبها فاضية لو مطابقة.</li>
+          <li><b>الدهب بالعيار</b>: المعروض والكسر والسبايك على الميزان.</li>
+          <li><b>عدد القطع</b> في كل صنف: خواتم، سلاسل، غوايش، حلقان، دلايات، جنيهات، سبايك.</li>
+          <li>سبب كل فرق: فكة ناقصة، مصروف ما اتسجلش، غلطة في العد، قطعة اتباعت ومش متسجلة، <b>سرقة محتملة</b>.</li>
+          <li>الفروق بتتسجل تسوية، و<b>المالك بيوصله إشعار</b> بيها.</li>
+          <li><b>تقفيل تلقائي</b> في ساعة محددة — أي حاجة بعده تتسجل على اليومية الجديدة.</li>
+          <li><b>تقرير تقفيل مطبوع</b> بتوقيع المسؤول، وسجل لكل التقفيلات.</li>
+        </ul>
+      </div>
+
+      <!-- REPORTS -->
+      <div class="panel" role="tabpanel" id="p-reports" aria-labelledby="t-reports" tabindex="0" hidden>
+        <h3>التقارير والأرباح</h3>
+        <p class="one">مكسب المصنعية ومكسب الدهب كل واحد لوحده — فتعرف كسبت منين وخسرت ليه.</p>
+        <ul class="feats">
+          <li><b>المكسب</b> = مكسب المصنعية + مكسب الدهب، والتطبيق بيقولك بالكلام: خسرت في الدهب لأن السعر نزل، ولا في المصنعية.</li>
+          <li><b>رأس المال</b>: المملوك (دهب وفلوس في إيدك)، والمستحق لينا وعلينا، مقارنة بالرصيد الافتتاحي.</li>
+          <li><b>المخزون غير المباع</b> بعيار ٢١ والمكسب غير المحقق لو اتباع بسعر النهاردة.</li>
+          <li><b>المبيعات</b>: صافي المبيعات، متوسط الفاتورة، وسائل الدفع، مكونات البيع (معدن / مصنعية / فصوص)، آخر ٧ أيام.</li>
+          <li><b>أعلى العملاء</b> و<b>أداء البائعين</b>.</li>
+          <li><b>المشتريات</b>: أعلى الموردين، مصنعية الورش، تكاليف السبك.</li>
+          <li><b>فروق الجرد</b> وأثرها على المكسب.</li>
+          <li>الفترات: امبارح، الأسبوع، الشهر، السنة، أو فترة تختارها.</li>
+        </ul>
+        <p class="note">الأرباح بتظهر بس للي معاه صلاحية «عرض الأرباح».</p>
+      </div>
+
+      <!-- TEAM -->
+      <div class="panel" role="tabpanel" id="p-team" aria-labelledby="t-team" tabindex="0" hidden>
+        <h3>الصلاحيات وسجل الأنشطة</h3>
+        <p class="one">كل موظف يشوف ويعمل اللي يخصه بس. وكل اللي اتعمل متسجل: مين، إيه، وإمتى.</p>
+        <ul class="feats">
+          <li><b>أدوار جاهزة</b> (كاشير، بياع، محاسب…) و<b>أدوار جديدة</b> بتنسخ صلاحيات دور موجود وتعدّلها.</li>
+          <li>صلاحية <b>لكل عملية</b> لوحدها، والحساسة متعلّم عليها.</li>
+          <li>صلاحيات مخصوصة لمستخدم معيّن، ومدير مباشر لكل موظف.</li>
+          <li>إضافة مستخدم بالبريد — كلمة المرور بتوصله لوحدها.</li>
+          <li><b>المالك / المشرف العام</b> هو اللي يعكس القيود، ويعدّل الأسعار الافتراضية، ويشوف الأرباح.</li>
+          <li><b>سجل الأنشطة للقراءة بس</b> — مفيش نشاط بيتعدل أو يتمسح منه.</li>
+          <li>فلتر بالمستخدم والقسم والفترة، و<b>«الحساسة بس»</b>.</li>
+        </ul>
+      </div>
+
+      <!-- HR -->
+      <div class="panel" role="tabpanel" id="p-hr" aria-labelledby="t-hr" tabindex="0" hidden>
+        <h3>شئون العاملين</h3>
+        <p class="one">بصمة حضور من موبايل الموظف — بموقعه وبصمة جهازه وصورة سيلفي — والمرتب بيتحسب لوحده.</p>
+        <div class="split">
+          <div><h4>الحضور</h4><ul class="feats">
+            <li>البصمة بتفتح بس <b>جوّه نطاق المحل</b> (الموقع).</li>
+            <li>تأكيد الهوية <b>ببصمة الجهاز أو Face ID</b> + <b>صورة سيلفي</b> بتروح للمدير.</li>
+            <li>التأخير بسماحية، والغياب، والانصراف البدري يتراجع.</li>
+            <li>تسجيل أو تعديل حضور يدوي من المدير، وإعفاء من خصم التأخير.</li>
+            <li>الموظف يشوف حضوره وسجله ويصدّره.</li>
+          </ul></div>
+          <div><h4>المرتبات والسلف</h4><ul class="feats">
+            <li>أجر <b>شهري أو باليومية</b>، ويوم إجازة.</li>
+            <li>خصم تأخير وغياب، <b>مكافآت وخصومات</b> بأسبابها.</li>
+            <li><b>سلف</b> على أقساط أو مرة واحدة — بتتخصم من المرتب وقت الصرف.</li>
+            <li><b>طلبات سلفة وإذن</b> من الموظف، والمدير يوافق أو يرفض بسبب.</li>
+            <li><b>صرف المرتب</b> كاش أو تحويل أو محفظة، وترحيل القيد، وكشف راتب.</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <!-- PRINT -->
+      <div class="panel" role="tabpanel" id="p-print" aria-labelledby="t-print" tabindex="0" hidden>
+        <h3>الطباعة</h3>
+        <p class="one">الفاتورة بشكل محلك — على ورقك المطبوع أو باللوجو كاملة — من أي موبايل.</p>
+        <ul class="feats">
+          <li><b>فاتورة بوش وضهر</b> بتعدّل شكلهم من التطبيق.</li>
+          <li><b>على ورق المحل المطبوع</b>: بتظبط مكان الطباعة بنص مللي لحد ما البيانات تقع جوه الخانات.</li>
+          <li>أو فاتورة كاملة <b>باللوجو والعنوان والرقم الضريبي</b>.</li>
+          <li><b>تيكت القطعة وملصق QR</b>.</li>
+          <li>ظرف وإيصال الأمانات، إيصال شراء الكسر، كشوف الحساب، تقرير التقفيل.</li>
+          <li>توصيل الطابعة وإعدادات الورق، وصفحة تجربة.</li>
+        </ul>
+      </div>
+
+      <!-- START -->
+      <div class="panel" role="tabpanel" id="p-start" aria-labelledby="t-start" tabindex="0" hidden>
+        <h3>البداية والإعدادات</h3>
+        <p class="one">تبدأ من حيث محلك واقف النهاردة — مش من الصفر.</p>
+        <ul class="feats">
+          <li><b>رصيد أول المدة</b>: تدخّل أصنافك الموجودة بالباركود والعيار والوزن والمصنعية، وترحّلها مرة واحدة.</li>
+          <li>أرصدة أول المدة للكسر والعملاء والموردين.</li>
+          <li>بيانات المحل: الاسم، العنوان، التليفون، <b>الرقم الضريبي</b> على الفاتورة، والمصنعية الافتراضية.</li>
+          <li>شكل التطبيق: فاتح أو غامق.</li>
+          <li><b>البيانات على السحابة</b> — كل الموبايلات والتابلت في المحل شايفين نفس الأرقام.</li>
+          <li>شغّال على <b>iPhone وiPad وأندرويد</b>، بالعربي بالكامل.</li>
+        </ul>
+      </div>
+
+      <!-- PRICES -->
+      <div class="panel" role="tabpanel" id="p-prices" aria-labelledby="t-prices" tabindex="0" hidden>
+        <h3>الأسعار والإشعارات</h3>
+        <p class="one">السعر اللحظي قدامك في كل شاشة، والإشعارات المهمة بتوصلك وإنت برّه المحل.</p>
+        <div class="split">
+          <div><h4>الأسعار</h4><ul class="feats">
+            <li>سعر الجرام <b>بيع وشرا</b> لعيار ٢٤ و٢١ و١٨، والجنيه الدهب.</li>
+            <li>الفضة، الأوقية، والدولار.</li>
+            <li><b>حاسبة زكاة الذهب</b> بعياراتك كلها — متاحة للزباين من غير حساب.</li>
+          </ul></div>
+          <div><h4>الإشعارات</h4><ul class="feats">
+            <li>لما <b>سعر الجرام</b> يتغير.</li>
+            <li>مع <b>كل فاتورة بيع</b> في الفرع.</li>
+            <li>إرسال واستلام السبك.</li>
+            <li>الجرد وتقفيل اليومية، و<b>فروقات المطابقة</b>.</li>
+            <li>كل مستخدم يختار الإشعارات اللي توصله.</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CASTING DEMO ================= -->
+<section class="block dark" id="casting">
+  <div class="wrap">
+    <h2 class="h2 reveal">جرّب حسبة السبك بنفسك</h2>
+    <p class="sub reveal">اكتب أوزان الكسر اللي عندك بكل عيار، وشوف التطبيق بيحسب إيه قبل ما الكسر يخرج للورشة.</p>
+    <div class="cast">
+      <div class="cast-in reveal">
+        <h3>الكسر الداخل</h3>
+        <div class="krow"><label for="k24">عيار ٢٤</label><input id="k24" type="number" inputmode="decimal" min="0" step="0.01" value="0"><span>جرام</span></div>
+        <div class="krow"><label for="k21">عيار ٢١</label><input id="k21" type="number" inputmode="decimal" min="0" step="0.01" value="85.40"><span>جرام</span></div>
+        <div class="krow"><label for="k18">عيار ١٨</label><input id="k18" type="number" inputmode="decimal" min="0" step="0.01" value="32.15"><span>جرام</span></div>
+        <p class="fine">أرقام للتجربة بس — غيّرها براحتك.</p>
+        <ol class="cast-steps">
+          <li><b>تأكيد وإرسال للورشة</b> — الكسر بيتشال من رصيده ويبقى «عند الورشة»، وإذن خروج يتطبع.</li>
+          <li><b>استلام السبيكة</b> — وزن الميزان وعيار الجهاز، مش الأرقام المتوقعة.</li>
+          <li><b>المطابقة</b> — الفرق في الذهب الخالص هو الفاقد الحقيقي، والسبيكة تدخل المخزن.</li>
+        </ol>
+      </div>
+      <div class="cast-out reveal" aria-live="polite">
+        <div class="ingot" id="ingot"><div><b id="o-w">—</b><small id="o-k">—</small></div></div>
+        <dl class="res">
+          <div><dt>إجمالي الوزن</dt><dd id="r-total">—</dd></div>
+          <div><dt>الذهب الخالص</dt><dd id="r-pure">—</dd></div>
+          <div><dt>مكافئ عيار ٢١</dt><dd id="r-21">—</dd></div>
+          <div><dt>العيار المتوقع للسبيكة</dt><dd id="r-k">—</dd></div>
+        </dl>
+        <p class="fine" style="margin-top:14px">الوزن مبيقلّش في السبك — اللي بيتغير هو العيار. الذهب الخالص اللي دخل هو اللي المفروض يخرج، وأي فرق بعد الجهاز بيتسجل فاقد حقيقي.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCREENS ================= -->
+<section class="block" id="screens">
+  <div class="wrap">
+    <h2 class="h2 reveal">شكلها إيه جوّه التطبيق</h2>
+    <p class="sub reveal">تلات شاشات من اللي التاجر بيفتحها كل يوم. الأرقام هنا مثال.</p>
+    <div class="phones">
+      <figure class="reveal" style="margin:0">
+        <div class="phone"><div class="screen">
+          <div class="s-bar">فاتورة بيع <small>نقطة البيع</small></div>
+          <div class="s-body">
+            <div class="s-card"><h5>خاتم ع٢١ · فص</h5><div class="s-row"><em>الوزن</em><b>٦٫٢٠ جم</b></div><div class="s-row"><em>فصوص</em><span class="s-chip">يرد بالفصوص</span></div></div>
+            <div class="s-card"><h5>غويشة ع٢١</h5><div class="s-row"><em>الوزن</em><b>١٤٫٧٥ جم</b></div></div>
+            <div class="s-row"><em>قيمة الدهب</em><b>بسعر اللحظة</b></div>
+            <div class="s-row"><em>المصنعية</em><b>حسب كل قطعة</b></div>
+            <div class="s-row"><em>خصم</em><span class="s-chip">على المصنعية بس</span></div>
+            <div class="s-row"><em>الدفع</em><b>كاش + إنستاباي</b></div>
+            <div class="s-total"><span>إجمالي الوزن</span><span>٢٠٫٩٥ جم</span></div>
+            <div class="s-btn">إتمام البيع</div>
+          </div>
+        </div></div>
+        <figcaption class="phone-cap"><b>بيعة بالباركود</b><span>دهب ومصنعية وفصوص كل واحد لوحده</span></figcaption>
+      </figure>
+      <figure class="reveal" style="margin:0">
+        <div class="phone"><div class="screen">
+          <div class="s-bar">أمانة تصليح <small>ظرف ٢١٤</small></div>
+          <div class="s-body">
+            <div class="envelope"><b>توسيع من ١٦ لـ ١٨</b><br><span>خاتم دهب بفص أزرق · ع٢١</span><br><span>الدرج: ب-٣</span><div class="qr" aria-hidden="true"></div></div>
+            <div class="s-row"><em>الوزن داخل</em><b>٤٫٣٠ جم</b></div>
+            <div class="s-row"><em>بعد الورشة</em><b>٤٫٣٦ جم</b></div>
+            <div class="s-row"><em>الفرق</em><span class="s-chip">زيادة — على العميل</span></div>
+            <div class="s-row"><em>العربون</em><b>مدفوع</b></div>
+            <div class="s-row"><em>الحالة</em><span class="s-chip ok">جاهزة للتسليم</span></div>
+            <div class="s-btn">ابعت للعميل واتساب</div>
+          </div>
+        </div></div>
+        <figcaption class="phone-cap"><b>درج الأمانات</b><span>الوزن داخل وخارج، والتسليم بـ QR</span></figcaption>
+      </figure>
+      <figure class="reveal" style="margin:0">
+        <div class="phone"><div class="screen">
+          <div class="s-bar">تقفيل اليومية <small>المتوقع ← الفعلي</small></div>
+          <div class="s-body">
+            <div class="s-row"><em>كاش</em><span class="s-chip ok">مطابق</span></div>
+            <div class="s-row"><em>فودافون كاش</em><span class="s-chip ok">مطابق</span></div>
+            <div class="s-row"><em>دهب ع٢١</em><span class="s-chip ok">مطابق</span></div>
+            <div class="s-row"><em>كسر ع١٨</em><span class="s-chip ok">مطابق</span></div>
+            <div class="s-row"><em>خواتم</em><span class="s-chip bad">١ ناقصة</span></div>
+            <div class="s-card" style="margin-top:10px"><h5>سبب الفرق</h5><span class="s-chip">قطعة اتباعت ومش متسجلة</span></div>
+            <div class="s-row"><em>إشعار للمالك</em><b>اتبعت</b></div>
+            <div class="s-btn">قفل اليومية</div>
+          </div>
+        </div></div>
+        <figcaption class="phone-cap"><b>آخر اليوم</b><span>أي فرق ليه سبب، والمالك عارف</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= A DAY ================= -->
+<section class="block" id="day" style="background:#F4ECD9">
+  <div class="wrap">
+    <h2 class="h2 reveal">يوم كامل في المحل على ZA GoldFlow</h2>
+    <p class="sub reveal">من أول بصمة الصبح لحد التقفيل — كل خطوة بتسيب أثرها في الدفتر لوحدها.</p>
+    <ol class="day reveal">
+      <li><time>10:00</time><h4>بصمة الحضور</h4><p>الموظف يبصم من موبايله جوه المحل، بسيلفي وبصمة جهازه.</p></li>
+      <li><time>11:30</time><h4>بيعة شبكة</h4><p>سكان للقطع، خصم على المصنعية بسبب، دفع كاش + إنستاباي، والفاتورة على واتساب.</p></li>
+      <li><time>13:00</time><h4>شراء كسر</h4><p>زبونة بتبيع غويشة قديمة: وزن وعيار، والكسر يدخل مخزنه، والفلوس تخرج من القناة الصح.</p></li>
+      <li><time>15:00</time><h4>أمانة تصليح</h4><p>خاتم للتوسيع: ظرف بـ QR في الدرج، وإيصال للعميل واتساب.</p></li>
+      <li><time>17:00</time><h4>الكسر للورشة</h4><p>إذن خروج بالوزن، والكسر يبقى «عند الورشة» لحد ما السبيكة ترجع.</p></li>
+      <li><time>22:00</time><h4>تقفيل اليومية</h4><p>عدّ الفلوس ووزن الدهب وعدّ القطع — والمالك يوصله ملخص الفروق.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= TRUST ================= -->
+<section class="block dark" id="trust">
+  <div class="wrap trust">
+    <div class="reveal">
+      <h2 class="h2">الدفتر ما بيتشطبش</h2>
+      <p class="sub">في المحل، الغلطة اللي بتتمسح هي اللي بتضيّع الدهب. عشان كده مفيش زرار «حذف» في أي عملية مالية.</p>
+      <ul>
+        <li><b>عكس قيد بدل الحذف</b><span>الأصل بيفضل متعلّم «معكوس»، والعكس له رقم وتاريخ وسبب واسم اللي عمله.</span></li>
+        <li><b>سجل أنشطة للقراءة بس</b><span>مين عمل إيه وإمتى — والعمليات الحساسة متعلّم عليها.</span></li>
+        <li><b>صلاحيات لكل عملية</b><span>الكاشير ما يشوفش الأرباح، والبياع ما يعكسش فاتورة.</span></li>
+        <li><b>الفروق بتوصل للمالك</b><span>من الجرد وتقفيل اليومية، بإشعار على موبايله.</span></li>
+      </ul>
+    </div>
+    <div class="ledger reveal" aria-label="مثال لقيد معكوس">
+      <div class="lrow orig"><div>فاتورة بيع · غويشة ع٢١<small>البياع: محمد · ١١:٤٢ ص</small></div><div class="amt">14.75 g</div></div>
+      <div class="lrow rev"><div>قيد عكسي <span class="badge">معكوس</span><small>السبب: الفاتورة اتسجلت بوزن غلط · بواسطة: المالك</small></div><div class="amt">−14.75 g</div></div>
+      <div class="lrow"><div>فاتورة بيع · غويشة ع٢١<small>البياع: محمد · ١١:٥٠ ص</small></div><div class="amt">14.57 g</div></div>
+      <div class="lrow"><div>القطع رجعت المخزون، والخزنة اتظبطت<small>الأثر اتسجل لوحده</small></div><div class="amt">✓</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="final" id="contact">
+  <div class="wrap">
+    <img src="assets/logo.webp" alt="ZA GoldFlow" width="120" height="125" loading="lazy">
+    <h2>محلك كله في موبايلك.</h2>
+    <p>الاشتراك بيكون مباشر مع فريق ZA. كلّمنا وهنعملك عرض على محلك ونجهّزلك رصيد أول المدة.</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="https://wa.me/201119513612?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20ZA%20GoldFlow" target="_blank" rel="noopener">
+        <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>
+        كلّمنا على واتساب</a>
+      <a class="btn btn-ghost" href="mailto:zagoldflow@gmail.com?subject=ZA%20GoldFlow">ابعت إيميل</a>
+    </div>
+    <p class="contact-line">واتساب <a href="https://wa.me/201119513612" dir="ltr">+20 111 951 3612</a> · <a href="mailto:zagoldflow@gmail.com">zagoldflow@gmail.com</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 ZA GoldFlow — من ZA TECH</span>
+    <nav aria-label="روابط">
+      <a href="https://zagoldflow.com/support.html">الدعم</a>
+      <a href="https://zagoldflow.com/privacy.html">سياسة الخصوصية</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // header
+  const top = document.getElementById('top');
+  const onScroll = () => top.classList.toggle('scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // hero: one gram travelling the flow — bead, lit rail and station values share one clock
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rail = document.getElementById('rail'), lit = document.getElementById('railLit');
+  const bead = document.querySelector('.bead');
+  const sts = [...document.querySelectorAll('.st')];
+  const L = rail.getTotalLength();
+  const stationAt = x => { let lo = 0, hi = L; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; rail.getPointAtLength(m).x > x ? lo = m : hi = m; } return lo / L; };
+  const fr = sts.map(g => stationAt(g.transform.baseVal[0].matrix.e));
+  lit.style.strokeDasharray = L;
+  const paint = (p, run) => {
+    lit.style.strokeDashoffset = L * (1 - Math.min(p, 1));
+    lit.style.opacity = p > 1.08 ? 0 : 1;
+    const pt = rail.getPointAtLength(L * Math.min(p, 1));
+    bead.setAttribute('cx', pt.x); bead.setAttribute('cy', pt.y);
+    bead.style.opacity = run && p <= 1 ? 1 : 0;
+    sts.forEach((g, i) => {
+      const on = p >= fr[i] - .004;
+      g.querySelector('text.v').style.opacity = on && p < 1.12 ? 1 : 0;
+      g.querySelector('circle.ring').style.stroke = Math.abs(p - fr[i]) < .035 ? '#F9E38D' : (on && p < 1.12 ? '#DFA433' : 'rgba(223,164,51,.35)');
+    });
+  };
+  const ms = [...document.querySelectorAll('.flow-m li')];
+  const paintM = p => ms.forEach((li, i) => { const on = p >= fr[i] - .004 && p < 1.12; li.classList.toggle('on', on); li.classList.toggle('now', Math.abs(p - fr[i]) < .04); });
+  sts.forEach(g => g.querySelector('text.v').style.transition = 'opacity .45s');
+  if (reduce) { paint(1, false); paintM(1); }
+  else {
+    const D = 10000, HOLD = 1.2; const t0 = performance.now();
+    const tick = now => { const p = ((now - t0) % (D * HOLD)) / D; paint(p, true); paintM(p); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+
+  // tabs (WAI-ARIA)
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const select = (tab, focus) => {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      const p = document.getElementById(t.getAttribute('aria-controls'));
+      p.hidden = !on;
+      if (on) { p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); }
+    });
+    if (focus) tab.focus();
+    if (matchMedia('(max-width:980px)').matches) tab.scrollIntoView({block:'nearest', inline:'center', behavior: reduce ? 'auto' : 'smooth'});
+    history.replaceState(null, '', '#' + tab.id.slice(2));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      const k = e.key; let j = null;
+      if (k === 'ArrowDown' || k === 'ArrowLeft') j = (i + 1) % tabs.length;
+      if (k === 'ArrowUp' || k === 'ArrowRight') j = (i - 1 + tabs.length) % tabs.length;
+      if (k === 'Home') j = 0; if (k === 'End') j = tabs.length - 1;
+      if (j !== null) { e.preventDefault(); select(tabs[j], true); }
+    });
+  });
+  const deep = tabs.find(t => location.hash && t.id === 't-' + location.hash.slice(1));
+  if (deep) { select(deep); document.getElementById('features').scrollIntoView(); }
+
+  // casting calculator
+  const ar = (n, d = 2) => n.toLocaleString('ar-EG', {minimumFractionDigits:d, maximumFractionDigits:d});
+  const ids = ['k24','k21','k18'].map(id => document.getElementById(id));
+  const ingot = document.getElementById('ingot');
+  const out = id => document.getElementById(id);
+  const calc = () => {
+    const [w24,w21,w18] = ids.map(i => Math.max(0, parseFloat(i.value) || 0));
+    const total = w24 + w21 + w18;
+    const pure = w24 + w21 * 21/24 + w18 * 18/24;
+    const eq21 = pure * 24/21;
+    const k = total ? pure / total * 24 : 0;
+    out('r-total').innerHTML = total ? ar(total) + ' <small>جم</small>' : '—';
+    out('r-pure').innerHTML  = total ? ar(pure) + ' <small>جم</small>' : '—';
+    out('r-21').innerHTML    = total ? ar(eq21) + ' <small>جم</small>' : '—';
+    out('r-k').innerHTML     = total ? ar(k, 1) + ' <small>قيراط</small>' : '—';
+    out('o-w').textContent = total ? ar(total) + ' جم' : 'اكتب الأوزان';
+    out('o-k').textContent = total ? 'سبيكة · عيار متوقع ' + ar(k, 1) : '';
+    if (!reduce) { ingot.classList.remove('pulse'); void ingot.offsetWidth; ingot.classList.add('pulse'); }
+  };
+  ids.forEach(i => i.addEventListener('input', calc)); calc();
+
+  // reveal on scroll
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -10% 0px'}) : null;
+  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+})();
+</script>
+</body>
+</html>
